@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: mart_daily_state_metrics
+    description: "Daily metrics by state"
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1
+          max_value: 1000000000
+  - name: mart_fraud_by_category
+    description: "Fraud analysis by category"
+    tests:
+      - unique:
+          column_name: cat_id
+
+  - name: mart_fraud_by_state
+    description: "Fraud analysis by state"
+    tests:
+      - unique:
+          column_name: us_state
+
+  - name: mart_customer_risk_profile
+    tests:
+      - unique:
+          column_name: customer
+
+  - name: mart_hourly_fraud_pattern
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [hour, dow]
+
+  - name: mart_merchant_analytics
+    tests:
+      - unique:
+          column_name: merch

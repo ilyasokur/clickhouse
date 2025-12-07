@@ -1,0 +1,37 @@
+name: "teta_transactions_dbt"
+version: "1.0.0"
+config-version: 2
+
+profile: "teta_clickhouse"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  teta_transactions_dbt:
+    +materialized: view
+
+    staging:
+      +schema: staging
+      +materialized: view
+
+    marts:
+      +schema: marts
+      +materialized: table
+
+  dbt_project_evaluator:
+    +enabled: false
+    tests:
+      +enabled: false
+
+vars:
+  dbt_project_evaluator:
+    max_depth_dag: 5
+    chained_views_threshold: 3

@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: transactions_db
+    database: teta_ml
+    schema: teta_ml
+    tables:
+      - name: transactions
+        description: "Raw transactions with fraud label"
+        columns:
+          - name: transaction_time
+            tests: [not_null]
+          - name: amount
+            tests: [not_null]
+          - name: target
+            tests:
+              - accepted_values:
+                  values: [0, 1]

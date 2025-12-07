@@ -1,0 +1,22 @@
+
+    
+    
+    
+    create table `teta_ml`.`dbt_project_evaluator_exceptions` 
+   ("fct_name" String,"column_name" String,"id_to_exclude" String,"comment" String)
+    
+  engine = MergeTree()
+    
+      order by (tuple())
+    
+  ;
+    -- dbt seed --
+    
+  
+  
+
+  
+
+
+;
+  

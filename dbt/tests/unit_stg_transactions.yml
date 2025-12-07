@@ -1,0 +1,16 @@
+version: 2
+
+unit_tests:
+  - name: test_amount_bucket
+    model: stg_transactions
+    given:
+      - input: source('transactions_db', 'transactions')
+        rows:
+          - transaction_time: "2020-01-01 10:00:00"
+            amount: 30
+            merch: 'X'
+            cat_id: 'food'
+            target: 0
+    expect:
+      rows:
+        - amount_segment: "low"
